@@ -90,10 +90,6 @@ auto runs = job->next_runs_ms(3, from, "America/New_York");
 | Reference Comparison (`cron-fast` v3.18.0) | **1,000 / 1,000 (100.00%) matched** |
 | AI Coding Agent Eval Calibration (8 challenges) | **All 8 starters fail; all 8 references score 95.90–100.00** |
 
-## Attribution & License
-
-MIT License — see [LICENSE](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/LICENSE) and [THIRD_PARTY_NOTICES.md](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/THIRD_PARTY_NOTICES.md).  
-Inspired by and behaviorally aligned with [`kbilkis/cron-fast`](https://github.com/kbilkis/cron-fast) v3.18.0 (MIT, Copyright © 2026 Kasparas Bilkis).
 
 ## Known Limitations
 - Uncached `CompiledCron` construction incurs overhead vs bare parsing when cache hit rate is 0%.
