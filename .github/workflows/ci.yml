@@ -28,6 +28,14 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y cmake ninja-build tzdata libgtest-dev
 
+      - name: Install macOS C++20 compiler (Homebrew GCC for std::chrono tzdb & jthread)
+        if: runner.os == 'macOS'
+        run: |
+          brew install cmake gcc
+          GPP=$(ls -1 "$(brew --prefix gcc)"/bin/g++-* | head -n 1)
+          echo "Using C++20 compiler: $GPP"
+          echo "CHRONOBENCH_CXX=$GPP" >> "$GITHUB_ENV"
+
       - name: Setup Python environment
         run: |
           python -m venv .venv
@@ -45,7 +53,11 @@ jobs:
 
       - name: Build & test C++20
         run: |
-          cmake -S implementations/cpp -B implementations/cpp/build -DCMAKE_BUILD_TYPE=Release
+          EXTRA_ARGS=""
+          if [ -n "${CHRONOBENCH_CXX:-}" ]; then
+            EXTRA_ARGS="-DCMAKE_CXX_COMPILER=${CHRONOBENCH_CXX}"
+          fi
+          cmake -S implementations/cpp -B implementations/cpp/build -DCMAKE_BUILD_TYPE=Release ${EXTRA_ARGS}
           cmake --build implementations/cpp/build -j
           ctest --test-dir implementations/cpp/build --output-on-failure
 

@@ -83,7 +83,7 @@ def _prepare_command(
         out_bin = workdir / ("solution.exe" if os.name == "nt" else "solution")
         cpp_root = ROOT / "implementations" / "cpp"
         ucrt_gpp = Path(r"C:\msys64\ucrt64\bin\g++.exe")
-        gpp = str(ucrt_gpp) if ucrt_gpp.exists() else "g++"
+        gpp = os.environ.get("CHRONOBENCH_CXX") or (str(ucrt_gpp) if ucrt_gpp.exists() else "g++")
         cmd = [gpp, "-std=c++20", "-O2", str(dst), "-o", str(out_bin)]
         if is_reference:
             cmd.extend(["-I", str(cpp_root / "include"), str(cpp_root / "src" / "cron.cpp"), "-pthread"])
