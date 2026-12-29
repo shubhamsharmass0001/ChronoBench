@@ -1,0 +1,11 @@
+{
+  "id": "06_fix_dst_handling",
+  "title": "Fix Daylight-Saving Transition Handling",
+  "language": "python",
+  "entry": "solution.py",
+  "timeout_seconds": 5,
+  "memory_limit_mb": 256,
+  "weights": {"functional": 0.50, "edge_cases": 0.20, "performance": 0.15, "memory": 0.10, "regression": 0.05},
+  "target_ms": 100.0,
+  "target_mem_mb": 48.0
+}

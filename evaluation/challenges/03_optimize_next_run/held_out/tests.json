@@ -1,0 +1,5 @@
+[
+  {"input": {"expression": "0 9 29 2 *", "timestamp": "2096-03-01T00:00:00Z", "count": 1}, "expected": {"ok": true, "timestamps": ["2104-02-29T09:00:00.000Z"]}, "category": "edge_cases"},
+  {"input": {"expression": "0 0 1 1 *", "timestamp": "2026-01-01T00:00:00Z", "count": 3}, "expected": {"ok": true, "timestamps": ["2027-01-01T00:00:00.000Z", "2028-01-01T00:00:00.000Z", "2029-01-01T00:00:00.000Z"]}, "category": "edge_cases"},
+  {"input": {"expression": "0 0 31 4,6,9,11 *", "timestamp": "2026-01-01T00:00:00Z", "count": 1}, "expected": {"ok": false, "error_code": "IMPOSSIBLE_DATE"}, "category": "regression"}
+]

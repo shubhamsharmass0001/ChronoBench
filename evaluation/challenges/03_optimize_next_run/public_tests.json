@@ -1,0 +1,4 @@
+[
+  {"input": {"expression": "0 15 * * *", "timestamp": "2026-03-15T14:30:00Z", "count": 1}, "expected": {"ok": true, "timestamps": ["2026-03-15T15:00:00.000Z"]}, "category": "functional"},
+  {"input": {"expression": "*/15 * * * *", "timestamp": "2026-03-15T14:07:00Z", "count": 3}, "expected": {"ok": true, "timestamps": ["2026-03-15T14:15:00.000Z", "2026-03-15T14:30:00.000Z", "2026-03-15T14:45:00.000Z"]}, "category": "functional"}
+]

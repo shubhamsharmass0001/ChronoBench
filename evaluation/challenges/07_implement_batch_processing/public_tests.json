@@ -1,0 +1,18 @@
+[
+  {
+    "input": {
+      "tasks": [
+        {"expression": "*/15 * * * *", "operation": "next", "timestamp": "2026-03-15T14:07:00Z", "timezone": "UTC"},
+        {"expression": "0 9 * * *", "operation": "next", "timestamp": "2026-03-15T14:07:00Z", "timezone": "UTC"}
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "results": [
+        {"index": 0, "ok": true, "timestamps": ["2026-03-15T14:15:00.000Z"]},
+        {"index": 1, "ok": true, "timestamps": ["2026-03-16T09:00:00.000Z"]}
+      ]
+    },
+    "category": "functional"
+  }
+]

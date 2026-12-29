@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronobench"
+version = "1.0.0"
+description = "ChronoBench Python cron parser, scheduler, and differential CLI (baseline + optimized)"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+chronobench-py = "chronobench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["chronobench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

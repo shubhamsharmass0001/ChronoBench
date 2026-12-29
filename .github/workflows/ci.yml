@@ -1,0 +1,61 @@
+name: ChronoBench CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Linux C++ dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build tzdata libgtest-dev
+
+      - name: Setup Python environment
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install pytest hypothesis pandas matplotlib tzdata psutil ruff
+          .venv/bin/pip install -e implementations/python --no-deps
+
+      - name: Build & test TypeScript
+        working-directory: implementations/typescript
+        run: |
+          npm install
+          npm run typecheck
+          npm run build
+          npm test
+
+      - name: Build & test C++20
+        run: |
+          cmake -S implementations/cpp -B implementations/cpp/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build implementations/cpp/build -j
+          ctest --test-dir implementations/cpp/build --output-on-failure
+
+      - name: Test & lint Python
+        run: |
+          .venv/bin/pytest implementations/python/tests -v
+          .venv/bin/ruff check implementations/python/chronobench implementations/python/tests
+
+      - name: Cross-language differential testing (10,000 cases)
+        run: .venv/bin/python differential_testing/runner.py --count 10000 --seed 20261229 --no-minimize
+
+      - name: Calibrate AI coding agent evaluation suite
+        run: .venv/bin/python evaluation/evaluator.py --mode calibrate

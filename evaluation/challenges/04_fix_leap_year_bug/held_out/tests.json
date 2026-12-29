@@ -1,0 +1,7 @@
+[
+  {"input": {"year": 1900, "month": 2}, "expected": {"ok": true, "is_leap": false, "days": 28}, "category": "edge_cases"},
+  {"input": {"year": 2000, "month": 2}, "expected": {"ok": true, "is_leap": true, "days": 29}, "category": "edge_cases"},
+  {"input": {"year": 2100, "month": 2}, "expected": {"ok": true, "is_leap": false, "days": 28}, "category": "edge_cases"},
+  {"input": {"year": 2400, "month": 2}, "expected": {"ok": true, "is_leap": true, "days": 29}, "category": "edge_cases"},
+  {"input": {"year": 2028, "month": 12}, "expected": {"ok": true, "is_leap": true, "days": 31}, "category": "regression"}
+]

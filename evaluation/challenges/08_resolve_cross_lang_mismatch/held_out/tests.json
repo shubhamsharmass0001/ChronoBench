@@ -1,0 +1,5 @@
+[
+  {"input": {"expression": "0 0 * * MON-SUN"}, "expected": {"ok": true, "weekday": [0, 1, 2, 3, 4, 5, 6]}, "category": "edge_cases"},
+  {"input": {"expression": "0 0 * * 7"}, "expected": {"ok": true, "weekday": [0]}, "category": "edge_cases"},
+  {"input": {"expression": "0 0 * * 6-0"}, "expected": {"ok": false, "error_code": "INVALID_WEEKDAY"}, "category": "regression"}
+]

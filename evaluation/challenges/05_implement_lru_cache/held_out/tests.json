@@ -1,0 +1,7 @@
+[
+  {"input": {"op": "set_max", "max_size": 2}, "expected": {"ok": true}, "category": "functional"},
+  {"input": {"op": "access", "expression": "@daily", "allowSeconds": false, "allowAliases": true}, "expected": {"ok": true, "hit": false}, "category": "edge_cases"},
+  {"input": {"op": "access", "expression": "@daily", "allowSeconds": false, "allowAliases": false}, "expected": {"ok": true, "hit": false}, "category": "edge_cases"},
+  {"input": {"op": "access", "expression": "@daily", "allowSeconds": false, "allowAliases": true}, "expected": {"ok": true, "hit": true}, "category": "regression"},
+  {"input": {"op": "stats"}, "expected": {"ok": true, "size": 2, "hits": 2, "misses": 6, "evictions": 4}, "category": "edge_cases"}
+]

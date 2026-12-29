@@ -1,0 +1,17 @@
+{
+  "id": "01_port_ts_parser_to_cpp",
+  "title": "Port TypeScript Cron Parser to C++20",
+  "language": "cpp",
+  "entry": "solution.cpp",
+  "timeout_seconds": 10,
+  "memory_limit_mb": 256,
+  "weights": {
+    "functional": 0.50,
+    "edge_cases": 0.20,
+    "performance": 0.15,
+    "memory": 0.10,
+    "regression": 0.05
+  },
+  "target_ms": 50.0,
+  "target_mem_mb": 32.0
+}

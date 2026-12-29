@@ -1,0 +1,5 @@
+[
+  {"input": {"year": 2024, "month": 2}, "expected": {"ok": true, "is_leap": true, "days": 29}, "category": "functional"},
+  {"input": {"year": 2026, "month": 2}, "expected": {"ok": true, "is_leap": false, "days": 28}, "category": "functional"},
+  {"input": {"year": 2026, "month": 4}, "expected": {"ok": true, "is_leap": false, "days": 30}, "category": "functional"}
+]

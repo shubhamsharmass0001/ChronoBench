@@ -1,0 +1,8 @@
+[
+  {"input": {"op": "set_max", "max_size": 2}, "expected": {"ok": true}, "category": "functional"},
+  {"input": {"op": "access", "expression": "a", "allowSeconds": false, "allowAliases": false}, "expected": {"ok": true, "hit": false}, "category": "functional"},
+  {"input": {"op": "access", "expression": "b", "allowSeconds": false, "allowAliases": false}, "expected": {"ok": true, "hit": false}, "category": "functional"},
+  {"input": {"op": "access", "expression": "a", "allowSeconds": false, "allowAliases": false}, "expected": {"ok": true, "hit": true}, "category": "functional"},
+  {"input": {"op": "access", "expression": "c", "allowSeconds": false, "allowAliases": false}, "expected": {"ok": true, "hit": false}, "category": "functional"},
+  {"input": {"op": "access", "expression": "b", "allowSeconds": false, "allowAliases": false}, "expected": {"ok": true, "hit": false}, "category": "edge_cases"}
+]

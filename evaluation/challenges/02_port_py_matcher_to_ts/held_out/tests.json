@@ -1,0 +1,7 @@
+[
+  {"input": {"expression": "0 9 15 * 1", "timestamp": "2026-03-16T09:00:00Z"}, "expected": {"ok": true, "matched": true}, "category": "edge_cases"},
+  {"input": {"expression": "0 9 15 * 1", "timestamp": "2026-03-15T09:00:00Z"}, "expected": {"ok": true, "matched": true}, "category": "edge_cases"},
+  {"input": {"expression": "0 9 15 * 1", "timestamp": "2026-03-17T09:00:00Z"}, "expected": {"ok": true, "matched": false}, "category": "edge_cases"},
+  {"input": {"expression": "0 0 31 2 *", "timestamp": "2026-02-28T00:00:00Z"}, "expected": {"ok": false, "error_code": "IMPOSSIBLE_DATE"}, "category": "edge_cases"},
+  {"input": {"expression": "0 9 29 2 *", "timestamp": "2028-02-29T09:00:00Z"}, "expected": {"ok": true, "matched": true}, "category": "regression"}
+]

@@ -1,0 +1,7 @@
+{
+  "total_cases": 1000,
+  "matched_cases": 1000,
+  "mismatch_cases": 0,
+  "agreement_rate": 1.0,
+  "sample_mismatches": []
+}

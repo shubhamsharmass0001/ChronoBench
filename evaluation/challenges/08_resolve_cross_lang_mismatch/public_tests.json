@@ -1,0 +1,4 @@
+[
+  {"input": {"expression": "60 0 1 1"}, "expected": {"ok": false, "error_code": "INVALID_FIELD_COUNT"}, "category": "functional"},
+  {"input": {"expression": "0 0 31 2 1"}, "expected": {"ok": true, "weekday": [1]}, "category": "functional"}
+]

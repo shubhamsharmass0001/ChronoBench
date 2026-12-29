@@ -1,0 +1,11 @@
+{
+  "id": "02_port_py_matcher_to_ts",
+  "title": "Port Python Date Matching Logic to TypeScript",
+  "language": "node",
+  "entry": "solution.mjs",
+  "timeout_seconds": 10,
+  "memory_limit_mb": 256,
+  "weights": {"functional": 0.50, "edge_cases": 0.20, "performance": 0.15, "memory": 0.10, "regression": 0.05},
+  "target_ms": 150.0,
+  "target_mem_mb": 64.0
+}

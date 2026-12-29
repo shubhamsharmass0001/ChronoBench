@@ -1,0 +1,18 @@
+[
+  {
+    "input": {
+      "tasks": [
+        {"expression": "0 0 31 2 *", "operation": "next", "timestamp": "2026-01-01T00:00:00Z", "timezone": "UTC"},
+        {"expression": "0 9 * * *", "operation": "validate"}
+      ]
+    },
+    "expected": {
+      "ok": true,
+      "results": [
+        {"index": 0, "ok": false, "error_code": "IMPOSSIBLE_DATE"},
+        {"index": 1, "ok": true, "valid": true}
+      ]
+    },
+    "category": "edge_cases"
+  }
+]

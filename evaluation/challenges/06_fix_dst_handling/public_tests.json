@@ -1,0 +1,4 @@
+[
+  {"input": {"expression": "0 9 * * *", "timestamp": "2026-03-15T00:00:00Z", "timezone": "Asia/Kolkata"}, "expected": {"ok": true, "timestamps": ["2026-03-15T03:30:00.000Z"]}, "category": "functional"},
+  {"input": {"expression": "0 9 * * *", "timestamp": "2026-03-15T00:00:00Z", "timezone": "Asia/Kathmandu"}, "expected": {"ok": true, "timestamps": ["2026-03-15T03:15:00.000Z"]}, "category": "functional"}
+]

@@ -1,0 +1,11 @@
+{
+  "id": "04_fix_leap_year_bug",
+  "title": "Correct Leap-Year Century Calculation Bug",
+  "language": "python",
+  "entry": "solution.py",
+  "timeout_seconds": 5,
+  "memory_limit_mb": 128,
+  "weights": {"functional": 0.50, "edge_cases": 0.20, "performance": 0.15, "memory": 0.10, "regression": 0.05},
+  "target_ms": 150.0,
+  "target_mem_mb": 32.0
+}

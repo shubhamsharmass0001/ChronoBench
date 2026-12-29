@@ -1,0 +1,5 @@
+[
+  {"input": {"expression": "0 9 * * *", "timestamp": "2026-03-15T09:00:00Z"}, "expected": {"ok": true, "matched": true}, "category": "functional"},
+  {"input": {"expression": "0 9 * * *", "timestamp": "2026-03-15T10:00:00Z"}, "expected": {"ok": true, "matched": false}, "category": "functional"},
+  {"input": {"expression": "*/15 * * * *", "timestamp": "2026-03-15T09:30:00Z"}, "expected": {"ok": true, "matched": true}, "category": "functional"}
+]
