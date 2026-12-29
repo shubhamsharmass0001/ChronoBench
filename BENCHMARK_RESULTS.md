@@ -1,6 +1,6 @@
 # ChronoBench Verified Benchmark Results
 
-All numbers below are actual measurements produced on this machine by `benchmarks/run_benchmarks.py` (see raw exports in [benchmarks.csv](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/reports/benchmarks.csv), [benchmarks.json](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/reports/benchmarks.json), and [benchmarks.html](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/reports/benchmarks.html)).
+All numbers below are actual measurements produced on this machine by `benchmarks/run_benchmarks.py` (see raw exports in [benchmarks.csv](reports/benchmarks.csv), [benchmarks.json](reports/benchmarks.json), and [benchmarks.html](reports/benchmarks.html)).
 
 ## Test Hardware & Runtime Versions
 - **OS:** `Windows-11-10.0.26320-SP0`
@@ -60,6 +60,6 @@ All numbers below are actual measurements produced on this machine by `benchmark
 | `cpp_opt_next_tz` | 20,000 | 7.799 | **2,564,332.7** | 0.3900 | 0.5 | 0.6 | — |
 
 ## Charts
-- [chart_parse_throughput.png](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/reports/chart_parse_throughput.png)
-- [chart_next_utc_throughput.png](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/reports/chart_next_utc_throughput.png)
-- [chart_tz_batch_throughput.png](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/reports/chart_tz_batch_throughput.png)
+- [chart_parse_throughput.png](reports/chart_parse_throughput.png)
+- [chart_next_utc_throughput.png](reports/chart_next_utc_throughput.png)
+- [chart_tz_batch_throughput.png](reports/chart_tz_batch_throughput.png)

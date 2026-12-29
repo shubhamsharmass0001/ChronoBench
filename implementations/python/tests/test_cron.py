@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from hypothesis import given, settings
@@ -95,16 +95,16 @@ def test_extensions_seconds_and_aliases() -> None:
 
 
 def test_leap_years_and_timezones() -> None:
-    assert next_run("0 9 29 2 *", from_dt=datetime(2026, 3, 1, tzinfo=timezone.utc)).isoformat() == (
+    assert next_run("0 9 29 2 *", from_dt=datetime(2026, 3, 1, tzinfo=UTC)).isoformat() == (
         "2028-02-29T09:00:00+00:00"
     )
-    assert next_run("0 9 29 2 *", from_dt=datetime(2096, 3, 1, tzinfo=timezone.utc)).isoformat() == (
+    assert next_run("0 9 29 2 *", from_dt=datetime(2096, 3, 1, tzinfo=UTC)).isoformat() == (
         "2104-02-29T09:00:00+00:00"
     )
     assert (
         next_run(
             "0 9 * * *",
-            from_dt=datetime(2026, 3, 15, tzinfo=timezone.utc),
+            from_dt=datetime(2026, 3, 15, tzinfo=UTC),
             timezone="Asia/Kolkata",
         ).isoformat()
         == "2026-03-15T03:30:00+00:00"
@@ -112,7 +112,7 @@ def test_leap_years_and_timezones() -> None:
     assert (
         next_run(
             "0 9 * * *",
-            from_dt=datetime(2026, 3, 15, tzinfo=timezone.utc),
+            from_dt=datetime(2026, 3, 15, tzinfo=UTC),
             timezone="Asia/Kathmandu",
         ).isoformat()
         == "2026-03-15T03:15:00+00:00"
@@ -124,7 +124,7 @@ def test_dst_gap_and_overlap() -> None:
     assert (
         next_run(
             "30 2 * * *",
-            from_dt=datetime(2026, 3, 8, 6, 0, tzinfo=timezone.utc),
+            from_dt=datetime(2026, 3, 8, 6, 0, tzinfo=UTC),
             timezone="America/New_York",
         ).isoformat()
         == "2026-03-08T07:30:00+00:00"
@@ -133,7 +133,7 @@ def test_dst_gap_and_overlap() -> None:
     assert (
         next_run(
             "30 1 * * *",
-            from_dt=datetime(2025, 10, 26, 0, 0, tzinfo=timezone.utc),
+            from_dt=datetime(2025, 10, 26, 0, 0, tzinfo=UTC),
             timezone="Europe/London",
         ).isoformat()
         == "2025-10-26T00:30:00+00:00"
@@ -142,13 +142,13 @@ def test_dst_gap_and_overlap() -> None:
     assert (
         next_run(
             "30 1 * * *",
-            from_dt=datetime(2026, 11, 1, 6, 0, tzinfo=timezone.utc),
+            from_dt=datetime(2026, 11, 1, 6, 0, tzinfo=UTC),
             timezone="America/New_York",
         ).isoformat()
         == "2026-11-01T06:30:00+00:00"
     )
     with pytest.raises(CronError) as exc_info:
-        next_run("0 9 * * *", from_dt=datetime(2026, 3, 15, tzinfo=timezone.utc), timezone="Mars/Colony")
+        next_run("0 9 * * *", from_dt=datetime(2026, 3, 15, tzinfo=UTC), timezone="Mars/Colony")
     assert exc_info.value.code == "INVALID_TIMEZONE"
 
 
@@ -168,7 +168,7 @@ def test_cache_search_exhaustion_describe_and_batch() -> None:
     assert not is_valid("@daily", allow_aliases=False)
 
     with pytest.raises(CronError) as exc_info:
-        next_run("0 0 29 2 *", from_dt=datetime(2026, 3, 1, tzinfo=timezone.utc), max_iterations=2)
+        next_run("0 0 29 2 *", from_dt=datetime(2026, 3, 1, tzinfo=UTC), max_iterations=2)
     assert exc_info.value.code == "SEARCH_EXHAUSTED"
 
     assert describe("*/5 * * * *") == "Every 5 minutes"
@@ -188,7 +188,7 @@ def test_cache_search_exhaustion_describe_and_batch() -> None:
 
 
 def test_baseline_matches_optimized() -> None:
-    from_dt = datetime(2026, 1, 15, 12, 34, 56, tzinfo=timezone.utc)
+    from_dt = datetime(2026, 1, 15, 12, 34, 56, tzinfo=UTC)
     for expr in ("* * * * *", "*/15 * * * *", "0 9 * * 1-5", "0 0 31 * *", "0 0 29 2 *", "0 0 15 1,6,12 1"):
         assert next_run(expr, from_dt=from_dt) == next_run_baseline(expr, from_dt=from_dt)
         assert previous_run(expr, from_dt=from_dt) == previous_run_baseline(expr, from_dt=from_dt)
@@ -213,7 +213,7 @@ VALID_EXPRS = st.sampled_from(
 @given(expr=VALID_EXPRS, epoch=st.integers(min_value=946684800, max_value=2051222400))
 @settings(max_examples=100, deadline=None)
 def test_property_next_and_prev_invariants(expr: str, epoch: int) -> None:
-    from_dt = datetime.fromtimestamp(epoch, tz=timezone.utc)
+    from_dt = datetime.fromtimestamp(epoch, tz=UTC)
     compiled = compile_cron(expr)
     nxt = compiled.next_runs(5, from_dt=from_dt)
     assert len(nxt) == 5
@@ -241,7 +241,7 @@ def test_property_arbitrary_text_terminates_safely(bad: str) -> None:
 
 
 def test_equivalent_expressions_match() -> None:
-    from_dt = datetime(2026, 5, 10, 8, 15, tzinfo=timezone.utc)
+    from_dt = datetime(2026, 5, 10, 8, 15, tzinfo=UTC)
     pairs = [
         ("0 9 * * mon-fri", "0 9 * * 1-5"),
         ("0 0 * * 7", "0 0 * * 0"),

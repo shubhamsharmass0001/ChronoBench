@@ -7,7 +7,7 @@ name = "chronobench"
 version = "1.0.0"
 description = "ChronoBench Python cron parser, scheduler, and differential CLI (baseline + optimized)"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
 dependencies = [
     "tzdata>=2024.1",
 ]

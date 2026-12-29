@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .errors import CronError
 from .parser import ParsedCron, parse_raw
 
 _MONTH_NAMES = (
@@ -206,5 +207,5 @@ def describe(expression: str, *, allow_seconds: bool = False, allow_aliases: boo
         return describe_parsed(
             parse_raw(expression, allow_seconds=allow_seconds, allow_aliases=allow_aliases)
         )
-    except Exception:
+    except CronError:
         return "Invalid cron expression"

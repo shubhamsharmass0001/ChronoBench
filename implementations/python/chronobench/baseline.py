@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from .bitmask import civil_from_days, days_from_civil, get_days_in_month, weekday_from_days
 from .errors import CronError
@@ -242,7 +242,7 @@ def is_valid_baseline(
     try:
         parse_raw(expression, allow_seconds=allow_seconds, allow_aliases=allow_aliases)
         return True
-    except Exception:
+    except CronError:
         return False
 
 
@@ -330,7 +330,7 @@ def next_run_baseline(
     tz: str | None = None,
     **kwargs: object,
 ) -> datetime:
-    ms = datetime_to_utc_ms(from_dt or datetime.now(timezone.utc))
+    ms = datetime_to_utc_ms(from_dt or datetime.now(UTC))
     return utc_ms_to_datetime(next_run_baseline_ms(expression, ms, tz, **kwargs))  # type: ignore[arg-type]
 
 
@@ -340,5 +340,5 @@ def previous_run_baseline(
     tz: str | None = None,
     **kwargs: object,
 ) -> datetime:
-    ms = datetime_to_utc_ms(from_dt or datetime.now(timezone.utc))
+    ms = datetime_to_utc_ms(from_dt or datetime.now(UTC))
     return utc_ms_to_datetime(prev_run_baseline_ms(expression, ms, tz, **kwargs))  # type: ignore[arg-type]

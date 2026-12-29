@@ -56,8 +56,7 @@ def build_mask(values: tuple[int, ...] | list[int]) -> int:
 
 def next_bit(mask: int, target: int, max_val: int) -> int:
     """First set bit >= target (<= max_val), or -1."""
-    if target < 0:
-        target = 0
+    target = max(target, 0)
     if target > max_val:
         return -1
     masked = mask >> target

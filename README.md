@@ -27,7 +27,7 @@ flowchart LR
     EVAL["8 Isolated AI Agent<br/>Challenges"] --> REPORTS
 ```
 
-See [ARCHITECTURE.md](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/ARCHITECTURE.md), [OPTIMIZATIONS.md](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/OPTIMIZATIONS.md), [BENCHMARK_RESULTS.md](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/BENCHMARK_RESULTS.md), [SPECIFICATION.md](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/SPECIFICATION.md), and [INTERVIEW_PREPARATION.md](file:///c:/Users/user/OneDrive/Desktop/ChronoBench/INTERVIEW_PREPARATION.md).
+See [ARCHITECTURE.md](ARCHITECTURE.md), [OPTIMIZATIONS.md](OPTIMIZATIONS.md), [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md), [SPECIFICATION.md](SPECIFICATION.md), and [INTERVIEW_PREPARATION.md](INTERVIEW_PREPARATION.md).
 
 ## Quick Start
 

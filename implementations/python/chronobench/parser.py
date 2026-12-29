@@ -29,12 +29,12 @@ ALIASES: dict[str, tuple[str, bool]] = {
 
 _MAX_DAYS_PER_MONTH = (31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
-WC_SECOND = tuple(range(0, 60))
+WC_SECOND = tuple(range(60))
 WC_MINUTE = WC_SECOND
-WC_HOUR = tuple(range(0, 24))
+WC_HOUR = tuple(range(24))
 WC_DAY = tuple(range(1, 32))
-WC_MONTH = tuple(range(0, 12))
-WC_WEEKDAY = tuple(range(0, 7))
+WC_MONTH = tuple(range(12))
+WC_WEEKDAY = tuple(range(7))
 SINGLE_ZERO = (0,)
 SINGLETONS = tuple((i,) for i in range(60))
 

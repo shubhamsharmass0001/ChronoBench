@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from .bitmask import (
     build_mask,
@@ -366,7 +366,7 @@ class CompiledCron:
         tz: str | None = None,
         max_iterations: int = DEFAULT_MAX_ITERATIONS,
     ) -> datetime:
-        ms = datetime_to_utc_ms(from_dt or datetime.now(timezone.utc))
+        ms = datetime_to_utc_ms(from_dt or datetime.now(UTC))
         return utc_ms_to_datetime(self.next_from_ms(ms, tz, max_iterations))
 
     def previous_run(
@@ -375,7 +375,7 @@ class CompiledCron:
         tz: str | None = None,
         max_iterations: int = DEFAULT_MAX_ITERATIONS,
     ) -> datetime:
-        ms = datetime_to_utc_ms(from_dt or datetime.now(timezone.utc))
+        ms = datetime_to_utc_ms(from_dt or datetime.now(UTC))
         return utc_ms_to_datetime(self.prev_from_ms(ms, tz, max_iterations))
 
     def next_runs(
@@ -385,7 +385,7 @@ class CompiledCron:
         tz: str | None = None,
         max_iterations: int = DEFAULT_MAX_ITERATIONS,
     ) -> list[datetime]:
-        ms = datetime_to_utc_ms(from_dt or datetime.now(timezone.utc))
+        ms = datetime_to_utc_ms(from_dt or datetime.now(UTC))
         return [utc_ms_to_datetime(v) for v in self.next_runs_ms(count, ms, tz, max_iterations)]
 
     def previous_runs(
@@ -395,7 +395,7 @@ class CompiledCron:
         tz: str | None = None,
         max_iterations: int = DEFAULT_MAX_ITERATIONS,
     ) -> list[datetime]:
-        ms = datetime_to_utc_ms(from_dt or datetime.now(timezone.utc))
+        ms = datetime_to_utc_ms(from_dt or datetime.now(UTC))
         return [utc_ms_to_datetime(v) for v in self.prev_runs_ms(count, ms, tz, max_iterations)]
 
     def describe(self) -> str:

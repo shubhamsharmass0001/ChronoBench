@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .errors import CronError
 
 ZERO_OFFSET_ZONES = frozenset({"UTC", "Etc/UTC", "GMT", "Etc/GMT"})
-EPOCH_UTC = datetime(1970, 1, 1, tzinfo=timezone.utc)
+EPOCH_UTC = datetime(1970, 1, 1, tzinfo=UTC)
 DAY_MS = 86_400_000
 
 
@@ -52,7 +52,7 @@ def _utc_ms_to_wall_ms(utc_ms: int, zone: ZoneInfo) -> int:
     dt_utc = EPOCH_UTC + timedelta(seconds=sec, milliseconds=ms)
     local = dt_utc.astimezone(zone)
     # Construct wall-clock time as UTC epoch ms (ignore seconds' ms for cron precision)
-    naive = local.replace(tzinfo=timezone.utc, microsecond=0)
+    naive = local.replace(tzinfo=UTC, microsecond=0)
     delta = naive - EPOCH_UTC
     return (delta.days * 86400 + delta.seconds) * 1000
 
@@ -83,7 +83,7 @@ def _local_wall_to_utc_ms(target_wall_ms: int, zone: ZoneInfo) -> int:
         tzinfo=zone,
         fold=0,
     )
-    utc0 = candidate0.astimezone(timezone.utc)
+    utc0 = candidate0.astimezone(UTC)
     roundtrip0 = utc0.astimezone(zone)
     if (
         roundtrip0.year == wall_utc.year
@@ -110,7 +110,7 @@ def _local_wall_to_utc_ms(target_wall_ms: int, zone: ZoneInfo) -> int:
             tzinfo=zone,
             fold=0,
         )
-        utc_s = cand.astimezone(timezone.utc)
+        utc_s = cand.astimezone(UTC)
         rt = utc_s.astimezone(zone)
         if (
             rt.year == shifted.year
@@ -157,25 +157,25 @@ def parse_iso_timestamp(value: str) -> int:
     if not isinstance(value, str) or not value.strip():
         raise CronError("INVALID_TIMESTAMP", f'Invalid timestamp: "{value}"')
     norm = value.strip()
-    if norm.endswith("Z") or norm.endswith("z"):
+    if norm.endswith(("Z", "z")):
         norm = norm[:-1] + "+00:00"
     try:
         dt = datetime.fromisoformat(norm)
     except ValueError as exc:
         raise CronError("INVALID_TIMESTAMP", f'Invalid timestamp: "{value}"') from exc
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
+        dt = dt.replace(tzinfo=UTC)
     else:
-        dt = dt.astimezone(timezone.utc)
+        dt = dt.astimezone(UTC)
     delta = dt - EPOCH_UTC
     return delta.days * 86_400_000 + delta.seconds * 1000 + delta.microseconds // 1000
 
 
 def datetime_to_utc_ms(dt: datetime) -> int:
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
+        dt = dt.replace(tzinfo=UTC)
     else:
-        dt = dt.astimezone(timezone.utc)
+        dt = dt.astimezone(UTC)
     delta = dt - EPOCH_UTC
     return delta.days * 86_400_000 + delta.seconds * 1000 + delta.microseconds // 1000
 

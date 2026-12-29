@@ -195,7 +195,7 @@ def _handle_request(req: dict[str, Any], mode: str) -> dict[str, Any]:
         resp.pop("valid", None)
         resp["error_code"] = exc.code
         resp["error_message"] = str(exc)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         resp["error_code"] = "INTERNAL_ERROR"
         resp["error_message"] = str(exc)
 
@@ -217,7 +217,7 @@ def main() -> None:
         try:
             req = json.loads(s)
             out = _handle_request(req, mode)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             out = {
                 "ok": False,
                 "timestamps": [],

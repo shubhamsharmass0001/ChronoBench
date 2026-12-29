@@ -84,7 +84,7 @@ def is_valid(
             use_cache=use_cache,
         )
         return True
-    except Exception:
+    except CronError:
         return False
 
 
@@ -233,7 +233,7 @@ def execute_batch_task(task: BatchTask, index: int) -> dict[str, Any]:
         raise CronError("INVALID_OPERATION", f'Unknown operation: "{op}"', task.expression)
     except CronError as exc:
         return {"index": index, "ok": False, "error_code": exc.code, "error_message": str(exc)}
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         return {"index": index, "ok": False, "error_code": "INTERNAL_ERROR", "error_message": str(exc)}
 
 
